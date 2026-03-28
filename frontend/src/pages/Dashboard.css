@@ -1,0 +1,109 @@
+.dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+.hero-text h1 { font-size: 28px; margin-bottom: 0.4rem; }
+.hero-text p { color: var(--text-secondary); font-size: 15px; }
+
+.hero-level { display: flex; align-items: center; gap: 1rem; }
+.level-ring { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+.level-ring svg { width: 100%; height: 100%; }
+.level-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.level-num { font-size: 22px; font-weight: 800; font-family: var(--font-display); color: var(--text-primary); line-height: 1; }
+.level-text { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
+
+.level-details { display: flex; flex-direction: column; gap: 0.2rem; }
+.xp-total { font-size: 16px; font-weight: 700; color: var(--accent-light); }
+.rank-badge { font-size: 14px; color: var(--warning); font-weight: 600; }
+.xp-remaining { font-size: 12px; color: var(--text-muted); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: var(--transition);
+}
+.stat-card:hover { border-color: var(--stat-color, var(--accent)); transform: translateY(-2px); }
+.stat-icon { font-size: 28px; }
+.stat-value { font-size: 26px; font-weight: 800; font-family: var(--font-display); color: var(--stat-color, var(--accent)); }
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.25rem;
+}
+.dash-right { display: flex; flex-direction: column; gap: 1.25rem; }
+.dash-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.section-header h3 { font-size: 16px; }
+
+.course-list { display: flex; flex-direction: column; gap: 1rem; }
+.course-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+.course-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+.course-item-category { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.course-item-title { font-size: 14px; font-weight: 600; }
+
+.exam-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.exam-item { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.exam-item:last-child { border-bottom: none; }
+.exam-name { font-size: 13px; font-weight: 500; }
+.exam-meta { display: flex; align-items: center; gap: 0.5rem; }
+
+.notif-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+.notif-item {
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.65rem 0.9rem;
+}
+.notif-item.notif-welcome { border-color: var(--accent2); }
+.notif-item.notif-enrollment { border-color: var(--accent); }
+.notif-item.notif-success { border-color: var(--accent2); }
+.notif-item p { font-size: 13px; color: var(--text-primary); }
+.notif-time { font-size: 11px; color: var(--text-muted); }
+
+.empty-state { text-align: center; padding: 2rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.75rem; align-items: center; }
+
+@media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .dashboard-hero { flex-direction: column; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
